@@ -1,6 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- Google Analytics 4 con Modo de consentimiento de Google (v2).
+       Todo empieza denegado y Analytics solo se carga si el visitante acepta. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.NB_GA_ID = 'G-X1NPXKKCVK';
+    window.nbLoadAnalytics = function () {
+      if (window.nbAnalyticsLoaded) return;
+      window.nbAnalyticsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.NB_GA_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', window.NB_GA_ID);
+    };
+    // Si ya decidió antes (y hace menos de 12 meses), se respeta su elección
+    (function () {
+      var c = null;
+      try { c = JSON.parse(localStorage.getItem('nb_cookie_consent')); } catch (e) {}
+      var vigente = c && c.t && (Date.now() - c.t) < 365 * 24 * 60 * 60 * 1000;
+      window.nbConsent = vigente ? c.v : null;
+      if (window.nbConsent === 'granted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        window.nbLoadAnalytics();
+      }
+    })();
+  </script>
   <script>document.documentElement.classList.add("js");</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -209,6 +243,37 @@
     .g-pin { transition: opacity .3s ease; }
     .g-plane { fill: var(--orange); stroke: #fff; stroke-width: .9; paint-order: stroke; }
 
+
+    /* --- Aviso y política de cookies --- */
+    footer .wrap { align-items: center; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-link { background: none; border: 0; padding: 0; font: inherit; color: var(--graphite); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .foot-link:hover { color: var(--ink); }
+    .cookie { position: fixed; z-index: 50; left: 24px; bottom: 24px; width: min(420px, calc(100% - 48px)); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 18px 50px rgba(22,33,62,.16); }
+    .cookie[hidden] { display: none; }
+    .cookie__title { font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.015em; margin-bottom: 8px; }
+    .cookie__text { font-size: .95rem; line-height: 1.55; color: var(--graphite); }
+    .cookie__more { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .cookie__actions, .policy__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .cookie__btn { min-height: 46px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; border: 0; transition: background .2s; }
+    .cookie__btn--reject { background: var(--ink); color: #fff; }
+    .cookie__btn--reject:hover { background: #24345E; }
+    .cookie__btn--accept { background: var(--orange); color: #fff; }
+    .cookie__btn--accept:hover { background: var(--orange-dark); }
+    @media (max-width: 600px) { .cookie { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; padding: 20px; } }
+    .policy { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 48px); border: 0; border-radius: 20px; padding: 0; color: var(--ink); box-shadow: 0 30px 80px rgba(22,33,62,.3); }
+    .policy::backdrop { background: rgba(22,33,62,.45); }
+    .policy__inner { padding: clamp(24px, 4vw, 40px); }
+    .policy h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 16px; }
+    .policy h3 { font-size: 1.1rem; margin: 24px 0 6px; letter-spacing: -0.01em; }
+    .policy p { color: var(--graphite); font-size: .98rem; line-height: 1.6; }
+    .policy a { color: var(--ink); }
+    .policy__table { overflow-x: auto; margin: 6px 0 12px; }
+    .policy table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 480px; }
+    .policy th, .policy td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .policy th { font-weight: 600; color: var(--ink); }
+    .policy td { color: var(--graphite); }
+
     /* --- 2. Método: escena fija compacta que avanza con el scroll --- */
     .method { padding: clamp(56px, 7vw, 88px) 0; }
     .method .head { margin-bottom: 0; gap: 14px; }
@@ -282,11 +347,11 @@
 
   <header class="top">
     <div class="wrap top__inner">
-      <a class="brand" href="#inicio">Nicolás Bull</a>
+      <a data-ga-event="nav_click" data-ga-location="cabecera_logo" class="brand" href="#inicio">Nicolás Bull</a>
       <nav class="nav" aria-label="Principal">
-        <a href="#servicios">Cómo trabajo</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a class="nav__cta" href="#contacto">Hablemos</a>
+        <a data-ga-event="nav_click" data-ga-location="menu" href="#servicios">Cómo trabajo</a>
+        <a data-ga-event="nav_click" data-ga-location="menu" href="#sobre-mi">Sobre mí</a>
+        <a data-ga-event="cta_click" data-ga-location="menu" class="nav__cta" href="#contacto">Hablemos</a>
       </nav>
     </div>
   </header>
@@ -302,7 +367,7 @@
           <p>Hoy ayudo a otros a no tener que aprenderlo todo a la fuerza, como me tocó&nbsp;a&nbsp;mí.</p>
         </div>
         <div class="hero__actions">
-          <a class="btn" href="#contacto">Quiero hacer crecer mi negocio</a>
+          <a data-ga-event="cta_click" data-ga-location="portada" class="btn" href="#contacto">Quiero hacer crecer mi negocio</a>
         </div>
       </div>
     </section>
@@ -335,7 +400,7 @@
           </div>
           <div class="method-foot">
             <div class="method-bar" aria-hidden="true"><i></i></div>
-            <a class="btn" href="#contacto">Quiero hacer crecer mi negocio</a>
+            <a data-ga-event="cta_click" data-ga-location="metodo" class="btn" href="#contacto">Quiero hacer crecer mi negocio</a>
           </div>
         </div>
       </div>
@@ -349,8 +414,8 @@
           <p>Estas son algunas de las 43 empresas con las que he trabajado en España y Chile.</p>
         </div>
         <div class="cases__nav">
-          <button class="cases__btn" type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="cases__btn" type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button data-ga-event="carousel_navigation" data-ga-location="anterior" class="cases__btn" type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button data-ga-event="carousel_navigation" data-ga-location="siguiente" class="cases__btn" type="button" data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <div class="cases__viewport">
@@ -363,7 +428,7 @@
               <p class="case__meta">Automoción, Chile</p>
               <p class="case__result">Ordenamos sus procesos y definimos una estrategia digital y física para aumentar las ventas.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Estrategia comercial</li><li>Marketing digital</li><li>Paid media</li><li>Procesos internos</li><li>Desarrollo web</li></ul>
-              <a class="case__link" href="https://automotriztuauto.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Automotriz TuAuto (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="Automotriz TuAuto" class="case__link" href="https://automotriztuauto.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Automotriz TuAuto (se abre en otra pestaña)</span></a>
             </li>
             <li class="case">
               <div class="case__top">
@@ -373,7 +438,7 @@
               <p class="case__meta">Salud, España</p>
               <p class="case__result">Estrategia de marketing y ventas, mejora de procesos y desarrollo del equipo de marketing.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Marketing digital</li><li>Paid media</li><li>Estrategia comercial</li><li>Desarrollo web</li></ul>
-              <a class="case__link" href="https://bouretclinic.com/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Bouret Clinic (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="Bouret Clinic" class="case__link" href="https://bouretclinic.com/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Bouret Clinic (se abre en otra pestaña)</span></a>
             </li>
             <li class="case">
               <div class="case__top">
@@ -383,7 +448,7 @@
               <p class="case__meta">Organización sin fines de lucro, Chile</p>
               <p class="case__result">Web para presentar la organización y recibir donaciones, más fotografía y video de sus eventos.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Desarrollo web</li><li>Fotografía</li><li>Video</li></ul>
-              <a class="case__link" href="https://equipobmc.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Equipo BMC (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="Equipo BMC" class="case__link" href="https://equipobmc.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Equipo BMC (se abre en otra pestaña)</span></a>
             </li>
             <li class="case">
               <div class="case__top">
@@ -393,7 +458,7 @@
               <p class="case__meta">Apicultura, Chile</p>
               <p class="case__result">Web completa, desde la investigación inicial hasta su puesta en marcha.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Desarrollo web</li></ul>
-              <a class="case__link" href="https://chilemiel.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Chile Miel (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="Chile Miel" class="case__link" href="https://chilemiel.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Chile Miel (se abre en otra pestaña)</span></a>
             </li>
             <li class="case">
               <div class="case__top">
@@ -403,7 +468,7 @@
               <p class="case__meta">Construcción, España</p>
               <p class="case__result">Web corporativa y producción de contenido para LinkedIn y blog.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Desarrollo web</li><li>Marketing digital</li></ul>
-              <a class="case__link" href="https://a3dbuilding.com/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de A3D Building (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="A3D Building" class="case__link" href="https://a3dbuilding.com/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de A3D Building (se abre en otra pestaña)</span></a>
             </li>
             <li class="case">
               <div class="case__top">
@@ -413,7 +478,7 @@
               <p class="case__meta">Moda, Chile</p>
               <p class="case__result">Desarrollo integral del negocio: gestión, creación de contenido y web.</p>
               <ul class="case__tags" aria-label="Servicios"><li>Estrategia comercial</li><li>Marketing</li><li>Paid media</li><li>Desarrollo web</li></ul>
-              <a class="case__link" href="https://relojeros.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Relojeros Chile (se abre en otra pestaña)</span></a>
+              <a data-ga-event="client_website_click" data-ga-location="carrusel_empresas" data-ga-client="Relojeros Chile" class="case__link" href="https://relojeros.cl/" target="_blank" rel="noopener">Ver sitio web<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> de Relojeros Chile (se abre en otra pestaña)</span></a>
             </li>
         </ul>
       </div>
@@ -424,7 +489,7 @@
         <div class="bridge__text">
           <h2 id="bridge-title">¿Quieres llevar tu negocio de Chile a España, o al revés?</h2>
           <p>Conversemos y hagámoslo realidad.</p>
-          <a class="btn" href="https://wa.me/34686130178?text=Hola%20Nicol%C3%A1s%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20llevar%20mi%20negocio%20entre%20Chile%20y%20Espa%C3%B1a." target="_blank" rel="noopener">Conversemos</a>
+          <a data-ga-event="whatsapp_click" data-ga-location="franja_chile_espana" class="btn" href="https://wa.me/34686130178?text=Hola%20Nicol%C3%A1s%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20llevar%20mi%20negocio%20entre%20Chile%20y%20Espa%C3%B1a." target="_blank" rel="noopener">Conversemos</a>
         </div>
         <div class="bridge__globe">
           <svg class="globe" viewBox="0 0 440 440" role="img" aria-labelledby="globeTitle">
@@ -480,7 +545,7 @@
         <h2>¿Hablamos de tu negocio?</h2>
         <p>Cuéntame en qué estás y te digo con sinceridad si puedo ayudarte.</p>
         <div class="hero__actions">
-          <a class="btn" href="https://wa.me/34686130178?text=Hola%20Nicol%C3%A1s%2C%20me%20gustar%C3%ADa%20agendar%20una%20conversaci%C3%B3n." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          <a data-ga-event="whatsapp_click" data-ga-location="contacto" class="btn" href="https://wa.me/34686130178?text=Hola%20Nicol%C3%A1s%2C%20me%20gustar%C3%ADa%20agendar%20una%20conversaci%C3%B3n." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -490,8 +555,51 @@
     <div class="wrap">
       <span>© 2026 Nicolás Bull</span>
       <span>Asesoría comercial en España y Chile</span>
+      <span class="foot-links">
+        <button type="button" class="foot-link" data-cookie-policy>Política de cookies</button>
+        <button type="button" class="foot-link" data-cookie-settings>Configurar cookies</button>
+      </span>
     </div>
   </footer>
+
+  <!-- Aviso de cookies -->
+  <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+    <p class="cookie__title">¿Me dejas medir tus visitas?</p>
+    <p class="cookie__text">Uso cookies de análisis de Google Analytics para saber cómo se usa esta web y mejorarla. Solo se activan si las aceptas. <button type="button" class="cookie__more" data-cookie-policy>Más información</button></p>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn cookie__btn--reject" data-cookie-choice="denied">Rechazar</button>
+      <button type="button" class="cookie__btn cookie__btn--accept" data-cookie-choice="granted">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- Política de cookies -->
+  <dialog class="policy" id="cookie-policy" aria-labelledby="policy-title">
+    <div class="policy__inner">
+      <h2 id="policy-title">Política de cookies</h2>
+      <p>Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web solo usa cookies de análisis, y únicamente si das tu consentimiento.</p>
+      <h3>Responsable</h3>
+      <p>Nicolás Bull, titular de esta web (nicobull.com).</p>
+      <h3>Cookies que utilizo</h3>
+      <div class="policy__table">
+        <table>
+          <thead><tr><th>Cookie</th><th>Proveedor</th><th>Finalidad</th><th>Duración</th></tr></thead>
+          <tbody>
+            <tr><td>_ga</td><td>Google Analytics</td><td>Distinguir visitantes de forma anónima para obtener estadísticas de uso.</td><td>2 años</td></tr>
+            <tr><td>_ga_X1NPXKKCVK</td><td>Google Analytics</td><td>Mantener el estado de la sesión y registrar las páginas y secciones visitadas.</td><td>2 años</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Además, guardo en tu navegador tu elección sobre las cookies (aceptar o rechazar) para no volver a preguntarte durante 12 meses. Este dato no se envía a ningún servidor.</p>
+      <h3>Transferencias</h3>
+      <p>Google Analytics es un servicio de Google Ireland Limited. Los datos pueden tratarse fuera del Espacio Económico Europeo, con las garantías que Google ofrece. Puedes consultar su información en <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">policies.google.com</a>.</p>
+      <h3>Cómo cambiar tu elección</h3>
+      <p>Puedes aceptar o retirar tu consentimiento en cualquier momento desde «Configurar cookies», al pie de la web. También puedes borrar las cookies desde la configuración de tu navegador.</p>
+      <div class="policy__actions">
+        <button type="button" class="cookie__btn cookie__btn--reject" data-cookie-settings>Configurar cookies</button>
+        <button type="button" class="cookie__btn cookie__btn--accept" data-policy-close>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
 
 
   <!-- Mapa del mundo: d3-array, d3-geo (ISC, Mike Bostock), topojson-client (ISC), world-atlas (ISC, Natural Earth) -->
@@ -816,6 +924,76 @@
         btn.addEventListener('pointerleave', () => { btn.style.transform = ''; label.style.transform = ''; });
       });
     }
+  })();
+  </script>
+
+  <!-- Medición de eventos en Google Analytics 4 -->
+  <script>
+  (() => {
+    const send = (name, params) => { if (window.nbConsent === 'granted' && typeof gtag === 'function') gtag('event', name, params); };
+
+    // Clics en botones y enlaces marcados con data-ga-event
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-ga-event]');
+      if (!el) return;
+      const params = {
+        button_location: el.dataset.gaLocation || '',
+        button_text: (el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 100)
+      };
+      if (el.dataset.gaClient) params.client_name = el.dataset.gaClient;
+      if (el.href) params.link_url = el.href;
+      send(el.dataset.gaEvent, params);
+    }, { capture: true });
+
+    // Secciones vistas: se registra una sola vez cuando la sección entra en pantalla
+    const sections = { servicios: 'metodo', empresas: 'empresas', 'chile-espana': 'chile_espana', 'sobre-mi': 'mi_historia', contacto: 'contacto' };
+    if ('IntersectionObserver' in window) {
+      const seen = new Set();
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        const id = en.target.id;
+        if (en.isIntersecting && !seen.has(id)) { seen.add(id); send('section_view', { section_name: sections[id] }); io.unobserve(en.target); }
+      }), { rootMargin: '-45% 0px -45% 0px' }); // cuenta cuando la sección pasa por el centro de la pantalla (sirve también para secciones muy altas)
+      Object.keys(sections).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    }
+  })();
+  </script>
+
+  <!-- Gestión del consentimiento de cookies -->
+  <script>
+  (() => {
+    const banner = document.getElementById('cookie-banner');
+    const policy = document.getElementById('cookie-policy');
+    const KEY = 'nb_cookie_consent';
+
+    const save = v => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch (e) {} };
+    const deleteGaCookies = () => {
+      const host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map(c => c.trim().split('=')[0]).filter(n => /^_ga/.test(n)).forEach(n => {
+        [host, '.' + host, location.hostname, ''].forEach(d => {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    };
+    const choose = v => {
+      window.nbConsent = v; save(v);
+      if (v === 'granted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        window.nbLoadAnalytics();
+      } else {
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        deleteGaCookies();
+      }
+      banner.hidden = true;
+    };
+    const showBanner = () => { banner.hidden = false; banner.querySelector('[data-cookie-choice="granted"]').focus({ preventScroll: true }); };
+
+    document.querySelectorAll('[data-cookie-choice]').forEach(b => b.addEventListener('click', () => choose(b.dataset.cookieChoice)));
+    document.querySelectorAll('[data-cookie-settings]').forEach(b => b.addEventListener('click', () => { if (policy.open) policy.close(); showBanner(); }));
+    document.querySelectorAll('[data-cookie-policy]').forEach(b => b.addEventListener('click', () => policy.showModal ? policy.showModal() : policy.setAttribute('open', '')));
+    policy.querySelector('[data-policy-close]').addEventListener('click', () => policy.close());
+    policy.addEventListener('click', e => { if (e.target === policy) policy.close(); });
+
+    if (!window.nbConsent) banner.hidden = false;
   })();
   </script>
 </body>
